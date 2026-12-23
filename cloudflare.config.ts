@@ -9,8 +9,9 @@ export default defineConfig({
     name: "wired-different-website",
     compatibilityDate: "2026-01-01",
     domains: ["imwireddifferent.com"],
-    // Declaring a domain turns the workers.dev address off by default. Keep it on.
-    workersDev: true,
+    // Visitors use the domain above, not a second copy of the site on workers.dev.
+    workersDev: false,
+    // Preview URLs follow `workersDev` unless set, so keep them on here.
     previewUrls: true,
     // Unknown addresses get `src/pages/404.astro`.
     assets: { notFoundHandling: "404-page" },
