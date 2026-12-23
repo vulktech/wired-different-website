@@ -5,6 +5,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-# Built files have a hash in their name, so they never change.
+# Built files have a hash in their name, so they never change. Kept to a day because this
+# also applies when a file is missing, and a browser would hold on to that 404 just as long.
 /_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
