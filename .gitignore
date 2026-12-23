@@ -124,6 +124,8 @@ https/
 # ===================
 .cloudflare/
 .wrangler/
+.dev.vars
+.dev.vars.*
 .vercel/
 .netlify/
 
