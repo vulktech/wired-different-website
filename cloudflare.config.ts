@@ -12,5 +12,7 @@ export default defineConfig({
     // Declaring a domain turns the workers.dev address off by default. Keep it on.
     workersDev: true,
     previewUrls: true,
+    // Unknown addresses get `src/pages/404.astro`.
+    assets: { notFoundHandling: "404-page" },
   },
 });
