@@ -122,7 +122,10 @@ https/
 # ===================
 # Cloudflare/Hosting
 # ===================
+.cloudflare/
 .wrangler/
+.dev.vars
+.dev.vars.*
 .vercel/
 .netlify/
 

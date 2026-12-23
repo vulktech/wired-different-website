@@ -2,9 +2,12 @@
 interface Props {
   title: string;
   description?: string;
+  /** Keeps the page out of search results. */
+  noindex?: boolean;
 }
 
-const { title, description = "A blog for those who think differently. Coming soon." } = Astro.props;
+const { title, description = "A blog for those who think differently. Coming soon.", noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <html lang="en">
@@ -13,7 +16,10 @@ const { title, description = "A blog for those who think differently. Coming soo
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <!-- No favicon yet; the empty icon stops browsers requesting /favicon.ico. -->
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

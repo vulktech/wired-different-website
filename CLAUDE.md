@@ -1,1 +1,0 @@
-C:/Users/akires47/workspace/wired-different-website/AGENTS.md
